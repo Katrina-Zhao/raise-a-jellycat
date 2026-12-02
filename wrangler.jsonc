@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "raise-a-jellycat",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "raise-a-jellycat",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "assets": {
+    "directory": "./vendor",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

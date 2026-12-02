@@ -1,0 +1,15 @@
+{
+  "name": "raise-a-jellycat",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node server.mjs --open",
+    "build": "node src/build.mjs",
+    "build:pages": "node src/build.mjs --pages",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {"wrangler": "^4.0.0"}
+}

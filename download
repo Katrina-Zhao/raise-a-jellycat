@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.wrangler/
+.dev.vars*
+.env*
+.DS_Store
+/vendor/photos/
+/Open Preview.html
+/runtime/

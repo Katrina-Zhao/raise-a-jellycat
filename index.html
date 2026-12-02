@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#bde2f7">
+  <meta name="description" content="Pick a Jellycat plush, share a gift code, and care for it together.">
+  <title>Raise a Jellycat</title>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script type="module" src="/app.js?v=5"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+  <a class="brand" href="./"><span aria-hidden="true">♥</span> Raise a Jellycat</a>
+  <nav aria-label="Main navigation">
+    <a class="catalog-link" href="#catalog">Plush collection</a>
+    <a class="help-link" href="#help">Help</a>
+    <button id="my-room" class="plain" hidden>My room</button>
+    <button class="outline" data-join>Activate gift</button>
+  </nav>
+</div></header>
+<main>
+  <section class="hero-band"><div class="hero wrap">
+    <div class="intro">
+      <p class="eyebrow">A HOME FOR YOUR PLUSH</p>
+      <h1>Raise a<br><em>Jellycat</em><span class="hero-period">.</span></h1>
+      <p class="lead">Give your Jellycat a little home online. Invite someone you love to feed it, cuddle it, and keep a care journal together.</p>
+      <div class="row"><a class="primary" href="#catalog">Choose a plush</a><button class="outline" data-join>I have a gift code</button></div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="orbit"></div><span class="sticker sticker-heart">♥</span><span class="sticker sticker-star">✷</span>
+      <span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span>
+      <span class="confetti confetti-pink"></span><span class="confetti confetti-green"></span>
+      <div id="hero-toys"></div>
+    </div>
+  </div></section>
+  <section class="ways" aria-labelledby="ways-title"><div class="wrap">
+    <h2 id="ways-title">Make it yours</h2>
+    <div class="ways-grid">
+      <article class="way way-pink"><span aria-hidden="true">🎁</span><h3>Give a plush</h3><p>Pick a Jellycat, name it, and make a printable card for the person you’re giving it to.</p><a href="#catalog">Choose a gift</a></article>
+      <article class="way way-yellow"><span aria-hidden="true">✉️</span><h3>Open a gift</h3><p>Have a card from someone? Use the gift code to join the room they made for you.</p><button class="outline" data-join>Enter a gift code</button></article>
+      <article class="way way-mint"><span aria-hidden="true">💌</span><h3>Care together</h3><p>Feed and cuddle your plush, keep a care journal, and leave a note for each other.</p><a href="#help">See how it works</a></article>
+    </div>
+  </div></section>
+  <section class="catalog" id="catalog"><div class="wrap">
+    <div class="section-head">
+      <div><h2>Find your plush</h2><p>Pick a Jellycat to start a shared room.</p></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search by name" aria-label="Search by name"></label>
+    </div>
+    <div class="filters" id="filters" aria-label="Plush categories"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="outline" id="more" hidden>Show more plushies</button></div>
+  </div></section>
+  <section id="room" class="room wrap" hidden></section>
+  <section class="help" id="help"><div class="wrap help-layout">
+    <div><h2>How does it work?</h2><p>From giving a plush to visiting your shared room.</p></div>
+    <div class="questions">
+      <details><summary>How do I send a gift card?</summary><p>Choose a plush and create a room. From the room you can print the card or copy the invite link to share it privately.</p></details>
+      <details><summary>Can we use different devices?</summary><p>Yes. The recipient opens the invite or enters the gift code on their own device. Care activities and notes sync to the same room. Each code opens one recipient spot.</p></details>
+      <details><summary>How do I come back to my room?</summary><p>Choose My room in the same browser you used to create or join it. Your access is saved in that browser, so keep its site data if you want to return.</p></details>
+      <details><summary>Can I raise more than one plush?</summary><p>Yes. Choose another plush from the collection to create a separate room. Use the room selector to switch between your plushies.</p></details>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <strong>Raise a Jellycat</strong>
+  <span>A fan-made project. Plush photos from the <a href="https://us.jellycat.com/collections/all-soft-toys" target="_blank" rel="noopener">Jellycat collection</a>.</span>
+</div></footer>
+<dialog id="setup" aria-labelledby="dialog-title">
+  <form id="setup-form">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" id="dialog-kicker"></p><h2 id="dialog-title"></h2><p id="dialog-note"></p>
+    <div id="chosen" class="chosen" hidden></div>
+    <label id="code-field">Gift activation code<input name="code" autocomplete="off" maxlength="30" placeholder="ABCD-EF01-2345-6789-ABCD"></label>
+    <label>Your nickname<input name="name" required maxlength="20" autocomplete="nickname" placeholder="What should we call you?"></label>
+    <label id="pet-field">Plush name (optional)<input name="petName" maxlength="24" placeholder="Give your plush a name"></label>
+    <p class="problem" id="problem" role="alert" hidden></p><button class="primary" id="submit"></button>
+  </form>
+</dialog>
+<dialog id="gift-card" aria-labelledby="gift-title">
+  <article class="print-card">
+    <p class="eyebrow">RAISE A JELLYCAT</p>
+    <h2 id="gift-title">A plush for you</h2>
+    <div id="gift-photo"></div>
+    <p id="gift-plush"></p>
+    <p>Open Raise a Jellycat and activate your gift with this code.</p>
+    <p id="gift-address"></p>
+    <strong id="gift-code"></strong>
+  </article>
+  <div class="row print-controls"><button type="button" class="primary" id="print-gift">Print or save as PDF</button><button type="button" class="outline" id="close-gift">Close</button></div>
+</dialog>
+<p class="toast" id="toast" role="status" hidden></p>
+<noscript>Enable JavaScript to browse the plush collection and use shared rooms.</noscript>
+</body>
+</html>
